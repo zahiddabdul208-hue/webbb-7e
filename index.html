@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7E SMPIT Abu Bakar Yogyakarta</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+    body {
+      background-color: #0b0b0b;
+      background-image: radial-gradient(circle at 20% 30%, #1a1a1a 0%, #000000 90%);
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      border-bottom: 2px solid #2a2a2a;
+      padding-bottom: 1.5rem;
+    }
+    .header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #f5e56b, #f9d423);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 12px rgba(249, 212, 35, 0.3);
+    }
+    .header p {
+      color: #aaa;
+      font-size: 1.1rem;
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 700px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .box {
+      background: #111111;
+      border-radius: 28px;
+      border: 1px solid #262626;
+      padding: 1.5rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.8);
+      min-height: 400px;
+    }
+    .box-title {
+      color: #d4cd9a;
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 2px solid #262626;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .box-title span {
+      font-size: 1.8rem;
+    }
+    .grid-siswa {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      max-height: 500px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+    .grid-siswa::-webkit-scrollbar {
+      width: 6px;
+    }
+    .grid-siswa::-webkit-scrollbar-track {
+      background: #1a1a1a;
+      border-radius: 10px;
+    }
+    .grid-siswa::-webkit-scrollbar-thumb {
+      background: #f9d423;
+      border-radius: 10px;
+    }
+    .card-siswa {
+      background: #1a1a1a;
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid #2b2b2b;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s;
+      cursor: default;
+    }
+    .card-siswa:hover {
+      border-color: #f9d42366;
+      background: #202020;
+    }
+    .absen-nomor {
+      background: #262626;
+      color: #b9b06a;
+      font-weight: 700;
+      font-size: 0.8rem;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #3d3d3d;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .absen-nomor:hover {
+      background: #f9d423;
+      color: #0b0b0b;
+      border-color: #f9d423;
+      transform: scale(1.1);
+    }
+    .nama-siswa {
+      color: #f0f0f0;
+      font-weight: 500;
+      font-size: 0.85rem;
+      word-break: break-word;
+      line-height: 1.2;
+    }
+    .prestasi-list {
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+    .prestasi-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .prestasi-list::-webkit-scrollbar-track {
+      background: #1a1a1a;
+      border-radius: 10px;
+    }
+    .prestasi-list::-webkit-scrollbar-thumb {
+      background: #f9d423;
+      border-radius: 10px;
+    }
+    .prestasi-item {
+      background: #1a1a1a;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border: 1px solid #2b2b2b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .prestasi-item .nama-prestasi {
+      color: #f5e56b;
+      font-weight: 500;
+    }
+    .prestasi-item .tanggal {
+      color: #888;
+      font-size: 0.8rem;
+    }
+    .prestasi-item .hapus-prestasi {
+      background: transparent;
+      border: none;
+      color: #666;
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 0 6px;
+      transition: 0.2s;
+    }
+    .prestasi-item .hapus-prestasi:hover {
+      color: #ff6b6b;
+    }
+    .empty-prestasi {
+      color: #555;
+      font-style: italic;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .admin-panel {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid #262626;
+    }
+    .admin-panel .admin-toggle {
+      background: transparent;
+      border: 1px solid #3a3a3a;
+      color: #aaa;
+      padding: 8px 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.2s;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+    .admin-panel .admin-toggle:hover {
+      border-color: #f9d423;
+      color: #f9d423;
+    }
+    .admin-form {
+      display: none;
+      margin-top: 1rem;
+      background: #1a1a1a;
+      padding: 1.2rem;
+      border-radius: 16px;
+      border: 1px solid #2b2b2b;
+    }
+    .admin-form.active {
+      display: block;
+    }
+    .admin-form input {
+      width: 100%;
+      padding: 10px 14px;
+      background: #0d0d0d;
+      border: 1px solid #3d3d3d;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .admin-form input:focus {
+      border-color: #f9d423;
+    }
+    .admin-form .btn-add {
+      background: #f9d423;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 700;
+      color: #0b0b0b;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+    }
+    .admin-form .btn-add:hover {
+      background: #ffe44d;
+      transform: scale(1.02);
+    }
+    .admin-form .password-input {
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .admin-form label {
+      color: #aaa;
+      font-size: 0.85rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .password-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    .password-wrapper input {
+      width: 100%;
+      padding-right: 45px;
+    }
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #888;
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 4px 8px;
+      transition: 0.2s;
+    }
+    .toggle-password:hover {
+      color: #f9d423;
+    }
+    .foto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 12px;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+    .foto-grid::-webkit-scrollbar {
+      width: 6px;
+    }
+    .foto-grid::-webkit-scrollbar-track {
+      background: #1a1a1a;
+      border-radius: 10px;
+    }
+    .foto-grid::-webkit-scrollbar-thumb {
+      background: #f9d423;
+      border-radius: 10px;
+    }
+    .foto-item {
+      background: #1a1a1a;
+      border-radius: 14px;
+      border: 1px solid #2b2b2b;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .foto-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .foto-item .placeholder-foto {
+      color: #555;
+      font-size: 0.75rem;
+      text-align: center;
+      padding: 10px;
+    }
+    .foto-item .hapus-foto {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: rgba(0,0,0,0.7);
+      border: none;
+      color: #ff6b6b;
+      border-radius: 30px;
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .foto-item:hover .hapus-foto {
+      display: flex;
+    }
+    .upload-foto-area {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid #262626;
+    }
+    .upload-foto-area input[type="file"] {
+      display: none;
+    }
+    .upload-foto-area .upload-label {
+      display: block;
+      background: #1a1a1a;
+      border: 2px dashed #3a3a3a;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      color: #888;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .upload-foto-area .upload-label:hover {
+      border-color: #f9d423;
+      color: #f9d423;
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-content {
+      background: #1a1a1a;
+      border: 2px solid #f9d423;
+      border-radius: 28px;
+      padding: 2.5rem;
+      max-width: 400px;
+      width: 90%;
+      position: relative;
+      animation: modalIn 0.3s ease;
+    }
+    @keyframes modalIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: #888;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .modal-close:hover {
+      color: #ff6b6b;
+      transform: rotate(90deg);
+    }
+    .modal-content .modal-nomor {
+      color: #f9d423;
+      font-size: 3rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .modal-content .modal-nama {
+      color: #fff;
+      font-size: 1.6rem;
+      text-align: center;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+    .modal-content .modal-kelas {
+      color: #aaa;
+      text-align: center;
+      font-size: 1rem;
+    }
+    .modal-content .modal-line {
+      border: none;
+      border-top: 1px solid #333;
+      margin: 1.2rem 0;
+    }
+    .modal-content .modal-detail {
+      color: #ccc;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .modal-content .modal-detail span {
+      color: #f9d423;
+    }
+    .modal-confirm-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-confirm-overlay.active {
+      display: flex;
+    }
+    .modal-confirm {
+      background: #1a1a1a;
+      border: 2px solid #ff6b6b;
+      border-radius: 28px;
+      padding: 2rem;
+      max-width: 400px;
+      width: 90%;
+    }
+    .modal-confirm h3 {
+      color: #ff6b6b;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .modal-confirm p {
+      color: #ccc;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .modal-confirm .password-wrapper {
+      margin: 10px 0;
+    }
+    .modal-confirm .password-wrapper input {
+      width: 100%;
+      padding: 10px 45px 10px 14px;
+      background: #0d0d0d;
+      border: 1px solid #3d3d3d;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .modal-confirm .password-wrapper input:focus {
+      border-color: #ff6b6b;
+    }
+    .modal-confirm .password-wrapper .toggle-password {
+      color: #888;
+    }
+    .modal-confirm .password-wrapper .toggle-password:hover {
+      color: #ff6b6b;
+    }
+    .modal-confirm .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .modal-confirm .btn-group button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 30px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .modal-confirm .btn-confirm {
+      background: #ff6b6b;
+      color: #fff;
+    }
+    .modal-confirm .btn-confirm:hover {
+      background: #ff4444;
+    }
+    .modal-confirm .btn-cancel {
+      background: #333;
+      color: #aaa;
+    }
+    .modal-confirm .btn-cancel:hover {
+      background: #444;
+    }
+    @media (max-width: 700px) {
+      .header h1 {
+        font-size: 2rem;
+      }
+      .box {
+        padding: 1.2rem;
+      }
+      .box-title {
+        font-size: 1.3rem;
+      }
+      .modal-content {
+        padding: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <h1>7E · SMPIT Abu Bakar</h1>
+      <p>Yogyakarta · 30 siswa berprestasi</p>
+    </div>
+
+    <div class="main-grid">
+
+      <!-- KOTAK 1: DAFTAR SISWA -->
+      <div class="box">
+        <div class="box-title">
+          <span>📋</span> Daftar Siswa
+          <span style="font-size: 0.8rem; color: #888; margin-left: auto;">Klik nomor absen</span>
+        </div>
+        <div class="grid-siswa" id="siswaGrid"></div>
+      </div>
+
+      <!-- KOTAK 2: PRESTASI -->
+      <div class="box">
+        <div class="box-title">
+          <span>🏆</span> Prestasi
+        </div>
+        <div class="prestasi-list" id="prestasiList"></div>
+
+        <div class="admin-panel">
+          <button class="admin-toggle" id="adminToggle">🔑 Admin - Tambah Prestasi</button>
+          <div class="admin-form" id="adminForm">
+            <div class="password-input">
+              <label>Password Admin</label>
+              <div class="password-wrapper">
+                <input type="password" id="adminPassword" placeholder="Masukkan password...">
+                <button class="toggle-password" onclick="togglePasswordVisibility('adminPassword', this)">👁️</button>
+              </div>
+            </div>
+            <label>Nama Prestasi</label>
+            <input type="text" id="prestasiInput" placeholder="Contoh: Juara 1 OSN">
+            <button class="btn-add" id="btnTambahPrestasi">➕ Tambah Prestasi</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KOTAK 3: FOTO -->
+      <div class="box">
+        <div class="box-title">
+          <span>🖼️</span> Foto
+          <span style="font-size: 0.7rem; color: #888; margin-left: auto;">Admin only</span>
+        </div>
+        <div class="foto-grid" id="fotoGrid"></div>
+
+        <div class="upload-foto-area">
+          <input type="file" id="fileInput" accept="image/*" multiple>
+          <label for="fileInput" class="upload-label" id="uploadLabel">📤 Klik untuk upload foto (Admin only)</label>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL POPUP SISWA -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-nomor" id="modalNomor">01</div>
+      <div class="modal-nama" id="modalNama">Nama Siswa</div>
+      <div class="modal-kelas">Kelas 7E · SMPIT Abu Bakar Yogyakarta</div>
+      <hr class="modal-line">
+      <div class="modal-detail">
+        🏫 <span>7E</span> · Absen <span id="modalAbsen">01</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS PRESTASI -->
+  <div class="modal-confirm-overlay" id="confirmModal">
+    <div class="modal-confirm">
+      <h3>⚠️ Hapus Prestasi</h3>
+      <p>Masukkan password admin untuk menghapus:</p>
+      <p style="font-size: 0.8rem; color: #888;" id="prestasiToDelete"></p>
+      <div class="password-wrapper">
+        <input type="password" id="confirmPassword" placeholder="Password admin...">
+        <button class="toggle-password" onclick="togglePasswordVisibility('confirmPassword', this)">👁️</button>
+      </div>
+      <div class="btn-group">
+        <button class="btn-cancel" id="btnCancelDelete">Batal</button>
+        <button class="btn-confirm" id="btnConfirmDelete">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI FOTO -->
+  <div class="modal-confirm-overlay" id="fotoConfirmModal">
+    <div class="modal-confirm" style="border-color: #f9d423;">
+      <h3 style="color: #f9d423;">🔐 Verifikasi Admin</h3>
+      <p id="fotoConfirmText">Masukkan password admin untuk melanjutkan:</p>
+      <div class="password-wrapper">
+        <input type="password" id="fotoConfirmPassword" placeholder="Password admin...">
+        <button class="toggle-password" onclick="togglePasswordVisibility('fotoConfirmPassword', this)">👁️</button>
+      </div>
+      <div class="btn-group">
+        <button class="btn-cancel" id="btnFotoCancel">Batal</button>
+        <button class="btn-confirm" id="btnFotoConfirm" style="background: #f9d423; color: #0b0b0b;">Konfirmasi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePasswordVisibility(inputId, button) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        button.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        button.textContent = '👁️';
+      }
+    }
+
+    // ==================== DATA ====================
+    const siswaData = [
+      "AARON ARSA ARSENIO ADAM MARTONEGORO",
+      "AL RIZTO AHYAINA JESSADA AHMAD",
+      "AIMAN AAKIF FERDIAN",
+      "AISY RAAKAAN BRAHMA",
+      "ALTAF AIMAR RASYID",
+      "ARKANAKA IZYAN NALENDRA",
+      "ARKHAN ALFAREZKY",
+      "ARRASYA ARVIN WIBIYANTO",
+      "ATHALLAH MUHAMMAD MULYA",
+      "DIO HAFIZKA ALZAIN",
+      "DZEKA ADZANA RAHADIAN",
+      "ELGHIFARY QIANDRA MALIK ACHDALI",
+      "FATIH RIZKY RAMASELA",
+      "FERGIE AL HAFIDZ ARIANPUTRA",
+      "GATTAN MAULANA",
+      "HANIF RASYAD AL KHALIFI",
+      "IRHAM ZIDNI ABDURAHMAN",
+      "MUHAMMAD BAYYIN NIBRAZ ZAIN",
+      "MUHAMMAD BHISMA FATKHAN MUBINA",
+      "MUHAMMAD FARROZIBRAN MALISI",
+      "MUHAMMAD NOUVAL AIKO HARDITYA",
+      "MUHAMMAD RAFIF ABDILLAH",
+      "MUHAMMAD ZEIN PUTRA NUGRAHA",
+      "NAFIIS AINURROHMAN HABIBI",
+      "NARAYA ZAKY ALFAREZI",
+      "NARENDRA FARZANA GUNAWAN",
+      "NUR IZZAT AL-FAUZAN",
+      "RAFIF KESUMA GANAFATIH",
+      "ZAHID ABDULLOH",
+      "ZHAAFIR ABDURRAHMAN SIREGAR"
+    ];
+
+    let daftarPrestasi = [
+      { nama: "Juara 1 OSN Matematika", tanggal: "2026-02-10" },
+      { nama: "Juara 2 Pidato Bahasa Arab", tanggal: "2026-02-15" },
+      { nama: "Juara 3 Lomba Tahfizh", tanggal: "2026-02-20" }
+    ];
+
+    let daftarFoto = [];
+    const ADMIN_PASSWORD = "7e mantappppp";
+
+    let deleteIndex = null;
+    let fotoAction = null;
+    let fotoDeleteIndex = null;
+
+    // ==================== ELEMEN ====================
+    const siswaGrid = document.getElementById('siswaGrid');
+    const prestasiList = document.getElementById('prestasiList');
+    const fotoGrid = document.getElementById('fotoGrid');
+    const prestasiInput = document.getElementById('prestasiInput');
+    const btnTambah = document.getElementById('btnTambahPrestasi');
+    const adminToggle = document.getElementById('adminToggle');
+    const adminForm = document.getElementById('adminForm');
+    const adminPassword = document.getElementById('adminPassword');
+    const fileInput = document.getElementById('fileInput');
+    const uploadLabel = document.getElementById('uploadLabel');
+
+    const modalOverlay = document.getElementById('modalOverlay');
+    const modalClose = document.getElementById('modalClose');
+    const modalNomor = document.getElementById('modalNomor');
+    const modalNama = document.getElementById('modalNama');
+    const modalAbsen = document.getElementById('modalAbsen');
+
+    const confirmModal = document.getElementById('confirmModal');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const btnConfirmDelete = document.getElementById('btnConfirmDelete');
+    const btnCancelDelete = document.getElementById('btnCancelDelete');
+    const prestasiToDelete = document.getElementById('prestasiToDelete');
+
+    const fotoConfirmModal = document.getElementById('fotoConfirmModal');
+    const fotoConfirmPassword = document.getElementById('fotoConfirmPassword');
+    const btnFotoConfirm = document.getElementById('btnFotoConfirm');
+    const btnFotoCancel = document.getElementById('btnFotoCancel');
+    const fotoConfirmText = document.getElementById('fotoConfirmText');
+
+    // ==================== RENDER SISWA ====================
+    function renderSiswa() {
+      siswaGrid.innerHTML = '';
+      siswaData.forEach((nama, index) => {
+        const nomor = (index + 1).toString().padStart(2, '0');
+        const card = document.createElement('div');
+        card.className = 'card-siswa';
+        card.innerHTML = `
+            <span class="absen-nomor" data-index="${index}">${nomor}</span>
+            <span class="nama-siswa">${nama}</span>
+          `;
+        siswaGrid.appendChild(card);
+      });
+
+      siswaGrid.querySelectorAll('.absen-nomor').forEach(el => {
+        el.addEventListener('click', function(e) {
+          e.stopPropagation();
+          const index = parseInt(this.dataset.index, 10);
+          const siswa = siswaData[index];
+          const nomor = (index + 1).toString().padStart(2, '0');
+          openModal(nomor, siswa);
+        });
+      });
+    }
+
+    function openModal(nomor, nama) {
+      modalNomor.textContent = nomor;
+      modalNama.textContent = nama;
+      modalAbsen.textContent = nomor;
+      modalOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // ==================== RENDER PRESTASI ====================
+    function renderPrestasi() {
+      prestasiList.innerHTML = '';
+      if (daftarPrestasi.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-prestasi';
+        empty.textContent = '✨ Belum ada prestasi.';
+        prestasiList.appendChild(empty);
+        return;
+      }
+
+      daftarPrestasi.forEach((prestasi, idx) => {
+        const item = document.createElement('div');
+        item.className = 'prestasi-item';
+        item.innerHTML = `
+            <div>
+              <div class="nama-prestasi">${prestasi.nama}</div>
+              <div class="tanggal">${prestasi.tanggal}</div>
+            </div>
+            <button class="hapus-prestasi" data-index="${idx}" title="Hapus (Admin only)">✕</button>
+          `;
+        prestasiList.appendChild(item);
+      });
+
+      prestasiList.querySelectorAll('.hapus-prestasi').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const index = parseInt(this.dataset.index, 10);
+          deleteIndex = index;
+          prestasiToDelete.textContent = `"${daftarPrestasi[index].nama}"`;
+          confirmPassword.value = '';
+          const toggleBtn = confirmModal.querySelector('.toggle-password');
+          if (toggleBtn) {
+            toggleBtn.textContent = '👁️';
+            confirmPassword.type = 'password';
+          }
+          confirmModal.classList.add('active');
+          document.body.style.overflow = 'hidden';
+          setTimeout(() => confirmPassword.focus(), 100);
+        });
+      });
+    }
+
+    function hapusPrestasi() {
+      const password = confirmPassword.value.trim();
+      if (password !== ADMIN_PASSWORD) {
+        alert('❌ Password salah! Hanya admin yang bisa menghapus prestasi.');
+        confirmPassword.value = '';
+        confirmPassword.focus();
+        return;
+      }
+
+      if (deleteIndex !== null && deleteIndex >= 0 && deleteIndex < daftarPrestasi.length) {
+        daftarPrestasi.splice(deleteIndex, 1);
+        renderPrestasi();
+        closeConfirmModal();
+        alert('✅ Prestasi berhasil dihapus!');
+      }
+    }
+
+    function closeConfirmModal() {
+      confirmModal.classList.remove('active');
+      document.body.style.overflow = '';
+      deleteIndex = null;
+      confirmPassword.value = '';
+      const toggleBtn = confirmModal.querySelector('.toggle-password');
+      if (toggleBtn) {
+        toggleBtn.textContent = '👁️';
+        confirmPassword.type = 'password';
+      }
+    }
+
+    btnConfirmDelete.addEventListener('click', hapusPrestasi);
+    btnCancelDelete.addEventListener('click', closeConfirmModal);
+    confirmModal.addEventListener('click', function(e) {
+      if (e.target === this) closeConfirmModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeConfirmModal();
+    });
+    confirmPassword.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        hapusPrestasi();
+      }
+    });
+
+    // ==================== TAMBAH PRESTASI ====================
+    function tambahPrestasi() {
+      const password = adminPassword.value.trim();
+      if (password !== ADMIN_PASSWORD) {
+        alert('❌ Password salah! Hanya admin yang bisa menambah prestasi.');
+        return;
+      }
+
+      const nama = prestasiInput.value.trim();
+      if (nama === '') {
+        alert('Masukkan nama prestasi.');
+        return;
+      }
+
+      const duplicate = daftarPrestasi.some(p => p.nama.toLowerCase() === nama.toLowerCase());
+      if (duplicate) {
+        alert(`Prestasi "${nama}" sudah ada.`);
+        prestasiInput.value = '';
+        return;
+      }
+
+      const today = new Date().toISOString().split('T')[0];
+      daftarPrestasi.push({ nama: nama, tanggal: today });
+      renderPrestasi();
+      prestasiInput.value = '';
+      adminPassword.value = '';
+      const toggleBtn = document.querySelector('#adminForm .toggle-password');
+      if (toggleBtn) {
+        toggleBtn.textContent = '👁️';
+        adminPassword.type = 'password';
+      }
+      alert('✅ Prestasi berhasil ditambahkan!');
+    }
+
+    btnTambah.addEventListener('click', tambahPrestasi);
+    prestasiInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        tambahPrestasi();
+      }
+    });
+
+    // ==================== ADMIN TOGGLE ====================
+    adminToggle.addEventListener('click', function() {
+      adminForm.classList.toggle('active');
+      if (adminForm.classList.contains('active')) {
+        this.textContent = '🔒 Tutup Panel Admin';
+      } else {
+        this.textContent = '🔑 Admin - Tambah Prestasi';
+        adminPassword.value = '';
+        const toggleBtn = document.querySelector('#adminForm .toggle-password');
+        if (toggleBtn) {
+          toggleBtn.textContent = '👁️';
+          adminPassword.type = 'password';
+        }
+      }
+    });
+
+    // ==================== RENDER FOTO ====================
+    function renderFoto() {
+      fotoGrid.innerHTML = '';
+      if (daftarFoto.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'foto-item';
+        empty.innerHTML = `<div class="placeholder-foto">📷 Belum ada foto</div>`;
+        fotoGrid.appendChild(empty);
+        return;
+      }
+
+      daftarFoto.forEach((fotoBase64, idx) => {
+        const item = document.createElement('div');
+        item.className = 'foto-item';
+        item.innerHTML = `
+            <img src="${fotoBase64}" alt="Foto">
+            <button class="hapus-foto" data-index="${idx}">✕</button>
+          `;
+        fotoGrid.appendChild(item);
+      });
+
+      fotoGrid.querySelectorAll('.hapus-foto').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const index = parseInt(this.dataset.index, 10);
+          fotoAction = 'delete';
+          fotoDeleteIndex = index;
+          fotoConfirmPassword.value = '';
+          fotoConfirmText.textContent = 'Masukkan password admin untuk hapus foto:';
+          const toggleBtn = fotoConfirmModal.querySelector('.toggle-password');
+          if (toggleBtn) {
+            toggleBtn.textContent = '👁️';
+            fotoConfirmPassword.type = 'password';
+          }
+          fotoConfirmModal.classList.add('active');
+          document.body.style.overflow = 'hidden';
+          setTimeout(() => fotoConfirmPassword.focus(), 100);
+        });
+      });
+    }
+
+    // ==================== UPLOAD FOTO ====================
+    function handleUploadClick(e) {
+      e.preventDefault();
+      fotoAction = 'upload';
+      fotoConfirmPassword.value = '';
+      fotoConfirmText.textContent = 'Masukkan password admin untuk upload foto:';
+      const toggleBtn = fotoConfirmModal.querySelector('.toggle-password');
+      if (toggleBtn) {
+        toggleBtn.textContent = '👁️';
+        fotoConfirmPassword.type = 'password';
+      }
+      fotoConfirmModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => fotoConfirmPassword.focus(), 100);
+    }
+
+    uploadLabel.addEventListener('click', handleUploadClick);
+
+    // ==================== PROSES FOTO ====================
+    function prosesFoto() {
+      const password = fotoConfirmPassword.value.trim();
+      if (password !== ADMIN_PASSWORD) {
+        alert('❌ Password salah! Hanya admin yang bisa mengelola foto.');
+        fotoConfirmPassword.value = '';
+        fotoConfirmPassword.focus();
+        return;
+      }
+
+      if (fotoAction === 'upload') {
+        const files = fileInput.files;
+        if (files.length === 0) {
+          alert('Pilih file foto terlebih dahulu!');
+          closeFotoConfirmModal();
+          return;
+        }
+
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+          if (!file.type.startsWith('image/')) continue;
+          const reader = new FileReader();
+          reader.onload = function(event) {
+            daftarFoto.push(event.target.result);
+            renderFoto();
+          };
+          reader.readAsDataURL(file);
+        }
+        fileInput.value = '';
+        alert('✅ Foto berhasil diupload!');
+        closeFotoConfirmModal();
+      } else if (fotoAction === 'delete') {
+        if (fotoDeleteIndex !== null && fotoDeleteIndex >= 0 && fotoDeleteIndex < daftarFoto.length) {
+          daftarFoto.splice(fotoDeleteIndex, 1);
+          renderFoto();
+          alert('✅ Foto berhasil dihapus!');
+          closeFotoConfirmModal();
+        }
+      }
+    }
+
+    function closeFotoConfirmModal() {
+      fotoConfirmModal.classList.remove('active');
+      document.body.style.overflow = '';
+      fotoAction = null;
+      fotoDeleteIndex = null;
+      fotoConfirmPassword.value = '';
+      const toggleBtn = fotoConfirmModal.querySelector('.toggle-password');
+      if (toggleBtn) {
+        toggleBtn.textContent = '👁️';
+        fotoConfirmPassword.type = 'password';
+      }
+    }
+
+    btnFotoConfirm.addEventListener('click', prosesFoto);
+    btnFotoCancel.addEventListener('click', closeFotoConfirmModal);
+    fotoConfirmModal.addEventListener('click', function(e) {
+      if (e.target === this) closeFotoConfirmModal();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeFotoConfirmModal();
+    });
+    fotoConfirmPassword.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        prosesFoto();
+      }
+    });
+
+    // ==================== INISIALISASI ====================
+    renderSiswa();
+    renderPrestasi();
+    renderFoto();
+
+    console.log('✅ Website 7E berhasil dijalankan!');
+    console.log('👤 Password admin: "7e mantappppp"');
+  </script>
+</body>
+</html>
